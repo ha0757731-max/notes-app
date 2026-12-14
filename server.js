@@ -16,7 +16,12 @@ let pool;
 async function initDb() {
   for (let i = 0; i < 30; i++) {
     try {
-      pool = mysql.createPool({ ...dbConfig, waitForConnections: true, connectionLimit: 5 });
+      pool = mysql.createPool({
+        ...dbConfig,
+        waitForConnections: true,
+        connectionLimit: 5,
+        allowPublicKeyRetrieval: true
+      });
       await pool.query(`CREATE TABLE IF NOT EXISTS notes (
         id INT AUTO_INCREMENT PRIMARY KEY,
         title VARCHAR(100) NOT NULL,
